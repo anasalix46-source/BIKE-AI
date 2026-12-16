@@ -10,7 +10,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# =============== LOAD TRAINED MODEL ===============
+# =============== LOAD MODEL ===============
 
 @st.cache_resource
 def load_model():
@@ -20,7 +20,7 @@ def load_model():
 try:
     model_data = load_model()
 except Exception as e:
-    st.error(f"Unable to load model: {e}")
+    st.error(f"Model loading failed: {e}")
     st.stop()
 
 model = model_data["model"]
@@ -32,7 +32,7 @@ categorical_columns = model_data["categorical_columns"]
 numeric_medians = model_data["numeric_medians"]
 categorical_modes = model_data["categorical_modes"]
 
-# =============== SESSION NAVIGATION ===============
+# =============== NAVIGATION STATE ===============
 
 if "page" not in st.session_state:
     st.session_state.page = "home"
@@ -46,7 +46,7 @@ HERO_IMAGE = "https://d29c80i09kxy2a.cloudfront.net/custom/motorcycle-model-phot
 
 BIKE_IMAGE = "https://motoridersuniverse.com/uploads/blogs/49/e4/960/9547985da2916f649c132daa4e.jpg"
 
-# =============== PREMIUM CSS ===============
+# =============== DESIGN ===============
 
 st.markdown("""
 <style>
@@ -62,8 +62,7 @@ st.markdown("""
 }
 
 .stApp {
-    background:
-        radial-gradient(ellipse at 50% 0%, #211017 0%, #08090d 48%);
+    background: radial-gradient(ellipse at 50% 0%, #211017 0%, #08090d 48%);
     color: var(--white);
     font-family: 'Inter', sans-serif;
 }
@@ -114,9 +113,9 @@ header, footer, #MainMenu {
     padding: 65px;
     background:
         linear-gradient(90deg,
-            rgba(5,6,10,.98) 0%,
-            rgba(5,6,10,.88) 37%,
-            rgba(5,6,10,.30) 100%),
+        rgba(5,6,10,.98) 0%,
+        rgba(5,6,10,.88) 37%,
+        rgba(5,6,10,.30) 100%),
         url("https://d29c80i09kxy2a.cloudfront.net/custom/motorcycle-model-photo/original/2020-kawasaki-ninja-h2-philippines-5e55e7fab9dd2.jpg");
     background-position: center;
     background-size: cover;
@@ -345,6 +344,7 @@ hr {
         padding: 25px;
         min-height: 490px;
     }
+
     .form-panel {
         padding: 17px;
     }
@@ -379,48 +379,45 @@ with n4:
 
 st.markdown('<div class="navline"></div>', unsafe_allow_html=True)
 
-# =================================================
+# ==================================================
 # PAGE 1 - HOME
-# =================================================
+# ==================================================
 
 if st.session_state.page == "home":
 
     st.markdown("""
-    <div class="hero">
-        <div class="hero-content">
-            <div class="eyebrow">/// INTELLIGENCE MEETS PERFORMANCE</div>
-
-            <h1>
-                KNOW YOUR BIKE'S
-                <span>TRUE VALUE.</span>
-            </h1>
-
-            <p>
-                Discover the estimated market value of your sports bike
-                with the power of Machine Learning. Enter your bike
-                specifications and experience smarter price estimation.
-            </p>
-
-            <div class="eyebrow">
-                DATA. INTELLIGENCE. PERFORMANCE.
-            </div>
+<div class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">/// INTELLIGENCE MEETS PERFORMANCE</div>
+        <h1>
+            KNOW YOUR BIKE'S
+            <span>TRUE VALUE.</span>
+        </h1>
+        <p>
+            Discover the estimated market value of your sports bike
+            with the power of Machine Learning. Enter your bike
+            specifications and experience smarter price estimation.
+        </p>
+        <div class="eyebrow">
+            DATA. INTELLIGENCE. PERFORMANCE.
         </div>
     </div>
-    """, unsafe_allow_html=True)
+</div>
+""", unsafe_allow_html=True)
 
     st.markdown("""
-    <div class="section-head">
-        <div class="eyebrow">WHY MOTOVALUE AI</div>
-        <h2>BUILT FOR SMARTER DECISIONS</h2>
-        <p>Technology that makes bike valuation simple and intelligent.</p>
-    </div>
-    """, unsafe_allow_html=True)
+<div class="section-head">
+    <div class="eyebrow">WHY MOTOVALUE AI</div>
+    <h2>BUILT FOR SMARTER DECISIONS</h2>
+    <p>Technology that makes bike valuation simple and intelligent.</p>
+</div>
+""", unsafe_allow_html=True)
 
     a, b, c = st.columns(3)
 
     feature_data = [
         ("✦", "AI POWERED VALUATION",
-         "Machine learning analyses bike specifications to estimate its market value."),
+         "Machine learning analyses bike specifications to estimate market value."),
         ("◈", "SMART DATA PROCESSING",
          "Bike details are cleaned, encoded and prepared for intelligent prediction."),
         ("↗", "INSTANT PRICE ESTIMATE",
@@ -430,20 +427,20 @@ if st.session_state.page == "home":
     for col, item in zip([a, b, c], feature_data):
         with col:
             st.markdown(f"""
-            <div class="glass-card">
-                <div class="card-icon">{item[0]}</div>
-                <h3>{item[1]}</h3>
-                <p>{item[2]}</p>
-            </div>
-            """, unsafe_allow_html=True)
+<div class="glass-card">
+    <div class="card-icon">{item[0]}</div>
+    <h3>{item[1]}</h3>
+    <p>{item[2]}</p>
+</div>
+""", unsafe_allow_html=True)
 
     st.markdown("""
-    <div class="section-head">
-        <div class="eyebrow">OUR TECHNOLOGY</div>
-        <h2>POWERED BY MACHINE LEARNING</h2>
-        <p>A complete workflow from raw data to price prediction.</p>
-    </div>
-    """, unsafe_allow_html=True)
+<div class="section-head">
+    <div class="eyebrow">OUR TECHNOLOGY</div>
+    <h2>POWERED BY MACHINE LEARNING</h2>
+    <p>A complete workflow from raw data to price prediction.</p>
+</div>
+""", unsafe_allow_html=True)
 
     s1, s2, s3, s4 = st.columns(4)
 
@@ -457,19 +454,19 @@ if st.session_state.page == "home":
     for col, item in zip([s1, s2, s3, s4], stat_data):
         with col:
             st.markdown(f"""
-            <div class="stat-card">
-                <h2>{item[0]}</h2>
-                <p>{item[1]}</p>
-            </div>
-            """, unsafe_allow_html=True)
+<div class="stat-card">
+    <h2>{item[0]}</h2>
+    <p>{item[1]}</p>
+</div>
+""", unsafe_allow_html=True)
 
     st.markdown("""
-    <div class="section-head">
-        <div class="eyebrow">THREE SIMPLE STEPS</div>
-        <h2>HOW IT WORKS</h2>
-        <p>From bike details to an estimated market price.</p>
-    </div>
-    """, unsafe_allow_html=True)
+<div class="section-head">
+    <div class="eyebrow">THREE SIMPLE STEPS</div>
+    <h2>HOW IT WORKS</h2>
+    <p>From bike details to an estimated market price.</p>
+</div>
+""", unsafe_allow_html=True)
 
     x, y, z = st.columns(3)
 
@@ -485,48 +482,50 @@ if st.session_state.page == "home":
     for col, item in zip([x, y, z], steps):
         with col:
             st.markdown(f"""
-            <div class="glass-card">
-                <div class="eyebrow">STEP {item[0]}</div>
-                <h3>{item[1]}</h3>
-                <p>{item[2]}</p>
-            </div>
-            """, unsafe_allow_html=True)
+<div class="glass-card">
+    <div class="eyebrow">STEP {item[0]}</div>
+    <h3>{item[1]}</h3>
+    <p>{item[2]}</p>
+</div>
+""", unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    if st.button("START YOUR BIKE VALUATION  →",
+    if st.button("START YOUR BIKE VALUATION →",
                  use_container_width=True):
         st.session_state.page = "valuation"
         st.rerun()
 
-# =================================================
+# ==================================================
 # PAGE 2 - VALUATION
-# =================================================
+# ==================================================
 
 elif st.session_state.page == "valuation":
 
-    st.markdown('<div class="eyebrow">MOTOVALUE AI / VALUATION SYSTEM</div>',
-                unsafe_allow_html=True)
+    st.markdown(
+        '<div class="eyebrow">MOTOVALUE AI / VALUATION SYSTEM</div>',
+        unsafe_allow_html=True
+    )
 
     st.markdown("""
-    <div class="page-title">
-        BIKE <span>CONFIGURATION</span>
-    </div>
-    <p style="color:#9da2ad;">
-        Enter your sports bike specifications to estimate its market price.
-    </p>
-    """, unsafe_allow_html=True)
+<div class="page-title">
+    BIKE <span>CONFIGURATION</span>
+</div>
+<p style="color:#9da2ad;">
+    Enter your sports bike specifications to estimate its market price.
+</p>
+""", unsafe_allow_html=True)
 
     left, right = st.columns([1.65, 1])
 
     with left:
 
         st.markdown("""
-        <div class="form-panel">
-            <div class="eyebrow">01 / YOUR MOTORCYCLE</div>
-            <h3>Enter Bike Specifications</h3>
-        </div>
-        """, unsafe_allow_html=True)
+<div class="form-panel">
+    <div class="eyebrow">01 / YOUR MOTORCYCLE</div>
+    <h3>Enter Bike Specifications</h3>
+</div>
+""", unsafe_allow_html=True)
 
         with st.form("motovalue_prediction"):
 
@@ -568,33 +567,34 @@ elif st.session_state.page == "valuation":
     with right:
 
         st.markdown(f"""
-        <div class="image-panel">
-            <img src="{BIKE_IMAGE}">
-            <div class="image-caption">
-                <div class="eyebrow">MOTOVALUE AI</div>
-                <h3>SMART BIKE VALUATION</h3>
-                <p>Machine learning powered price estimation.</p>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+<div class="image-panel">
+    <img src="{BIKE_IMAGE}">
+    <div class="image-caption">
+        <div class="eyebrow">MOTOVALUE AI</div>
+        <h3>SMART BIKE VALUATION</h3>
+        <p>Machine learning powered price estimation.</p>
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
         st.markdown("""
-        <br>
-        <div class="glass-card">
-            <div class="eyebrow">PREDICTION PROCESS</div>
-            <h3>01. Input Details</h3>
-            <p>02. Data Processing</p>
-            <p>03. Machine Learning</p>
-            <p>04. Estimated Price</p>
-        </div>
-        """, unsafe_allow_html=True)
+<br>
+<div class="glass-card">
+    <div class="eyebrow">PREDICTION PROCESS</div>
+    <h3>01. Input Details</h3>
+    <p>02. Data Processing</p>
+    <p>03. Machine Learning</p>
+    <p>04. Estimated Price</p>
+</div>
+""", unsafe_allow_html=True)
 
-    # -------- PREDICTION LOGIC --------
+    # =============== PREDICTION ===============
 
     if submitted:
 
         if not brand.strip() or not model_name.strip() or not city.strip():
             st.error("Please complete all text fields.")
+
         else:
 
             input_data = pd.DataFrame([{
@@ -630,28 +630,28 @@ elif st.session_state.page == "valuation":
 
             st.session_state.prediction = prediction
 
-    # -------- DISPLAY RESULT --------
+    # =============== RESULT ===============
 
     if st.session_state.prediction is not None:
 
         prediction = st.session_state.prediction
 
         st.markdown(f"""
-        <div class="result-card">
-            <div class="eyebrow">/// YOUR BIKE VALUATION</div>
-            <p>ESTIMATED BIKE MARKET VALUE</p>
-            <div class="amount">
-                <span>PKR</span> {round(prediction):,}
-            </div>
-            <p>
-                AI-powered estimate based on your bike specifications.
-            </p>
-            <div class="eyebrow">MOTOVALUE AI / SMART VALUATION</div>
-        </div>
-        """, unsafe_allow_html=True)
+<div class="result-card">
+    <div class="eyebrow">/// YOUR BIKE VALUATION</div>
+    <p>ESTIMATED BIKE MARKET VALUE</p>
+    <div class="amount">
+        <span>PKR</span> {round(prediction):,}
+    </div>
+    <p>
+        AI-powered estimate based on your bike specifications.
+    </p>
+    <div class="eyebrow">MOTOVALUE AI / SMART VALUATION</div>
+</div>
+""", unsafe_allow_html=True)
 
         st.caption(
-            "Note: This is an estimated value based on the trained dataset, "
+            "This is an estimated value based on the trained dataset, "
             "not a guaranteed market selling price."
         )
 
