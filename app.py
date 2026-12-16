@@ -500,95 +500,172 @@ if st.session_state.page == "home":
 # PAGE 2 - VALUATION
 # ==================================================
 
+
+# ==================================================
+# PAGE 2 - ADVANCED VALUATION DASHBOARD
+# ==================================================
+
 elif st.session_state.page == "valuation":
 
-    st.markdown(
-        '<div class="eyebrow">MOTOVALUE AI / VALUATION SYSTEM</div>',
-        unsafe_allow_html=True
-    )
-
     st.markdown("""
-<div class="page-title">
-    BIKE <span>CONFIGURATION</span>
+<div style="
+    padding:35px;
+    border-radius:22px;
+    border:1px solid #49232d;
+    background:linear-gradient(110deg,#241017,#11131b 65%,#1d1117);
+    margin-bottom:28px;
+">
+    <div class="eyebrow">MOTOVALUE AI / INTELLIGENT VALUATION</div>
+    <h1 style="
+        font-family:Orbitron,sans-serif;
+        font-size:clamp(28px,4vw,43px);
+        color:white;
+        margin:18px 0 10px;
+    ">DISCOVER YOUR BIKE'S <span style="color:#ed1c2e;">VALUE.</span></h1>
+    <p style="color:#b8bac4;font-size:14px;">
+        Configure your motorcycle and get an AI-powered market price estimate.
+    </p>
 </div>
-<p style="color:#9da2ad;">
-    Enter your sports bike specifications to estimate its market price.
-</p>
 """, unsafe_allow_html=True)
 
-    left, right = st.columns([1.65, 1])
+    # TOP INFORMATION CARDS
+
+    m1, m2, m3 = st.columns(3)
+
+    metrics = [
+        ("01", "BIKE DETAILS", "Enter specifications"),
+        ("02", "AI PROCESSING", "Machine learning analysis"),
+        ("03", "PRICE ESTIMATE", "Value in Pakistani Rupees")
+    ]
+
+    for col, item in zip([m1, m2, m3], metrics):
+        with col:
+            st.markdown(f"""
+<div class="stat-card" style="text-align:left;padding:18px;">
+    <div class="eyebrow">{item[0]}</div>
+    <h3 style="color:white;font-size:16px;margin-top:12px;">{item[1]}</h3>
+    <p>{item[2]}</p>
+</div>
+""", unsafe_allow_html=True)
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    left, right = st.columns([1.35, 1])
+
+    # LEFT SIDE - BIKE FORM
 
     with left:
 
         st.markdown("""
 <div class="form-panel">
-    <div class="eyebrow">01 / YOUR MOTORCYCLE</div>
-    <h3>Enter Bike Specifications</h3>
+    <div class="eyebrow">/// CONFIGURATION PANEL</div>
+    <h3 style="font-size:25px;">Your Motorcycle</h3>
+    <p style="color:#969ba8;font-size:13px;">
+        Provide accurate information for a better estimate.
+    </p>
 </div>
 """, unsafe_allow_html=True)
 
         with st.form("motovalue_prediction"):
 
+            st.markdown("**01 — IDENTITY**")
+
+            brand = st.text_input("BIKE BRAND", "Honda")
+            model_name = st.text_input("BIKE MODEL", "CBR")
+
+            st.markdown("---")
+            st.markdown("**02 — TECHNICAL SPECIFICATIONS**")
+
             c1, c2 = st.columns(2)
 
             with c1:
-                brand = st.text_input("BIKE BRAND", "Honda")
-                model_name = st.text_input("BIKE MODEL", "CBR")
                 year = st.number_input(
                     "MANUFACTURING YEAR",
                     min_value=1950,
                     max_value=2035,
                     value=2022
                 )
+
+            with c2:
                 engine_cc = st.number_input(
-                    "ENGINE CAPACITY (CC)",
+                    "ENGINE CC",
                     min_value=50,
                     max_value=3000,
                     value=600
                 )
 
-            with c2:
-                mileage_km = st.number_input(
-                    "MILEAGE (KM)",
-                    min_value=0,
-                    value=10000
-                )
-                city = st.text_input("CITY", "Lahore")
-                condition = st.selectbox(
-                    "BIKE CONDITION",
-                    ["Excellent", "Good", "Average", "Poor"]
-                )
+            mileage_km = st.number_input(
+                "TOTAL MILEAGE (KM)",
+                min_value=0,
+                value=10000
+            )
+
+            st.markdown("---")
+            st.markdown("**03 — MARKET INFORMATION**")
+
+            city = st.text_input("CITY", "Lahore")
+
+            condition = st.selectbox(
+                "CURRENT BIKE CONDITION",
+                ["Excellent", "Good", "Average", "Poor"]
+            )
 
             submitted = st.form_submit_button(
-                "⚡ PREDICT BIKE PRICE",
+                "⚡ GENERATE PRICE ESTIMATE",
                 use_container_width=True
             )
 
+    # RIGHT SIDE - VISUAL PANEL
+
     with right:
 
-        st.markdown(f"""
-<div class="image-panel">
-    <img src="{BIKE_IMAGE}">
-    <div class="image-caption">
-        <div class="eyebrow">MOTOVALUE AI</div>
-        <h3>SMART BIKE VALUATION</h3>
-        <p>Machine learning powered price estimation.</p>
-    </div>
+        st.markdown("""
+<div class="eyebrow">/// FEATURED MOTORCYCLE</div>
+<h2 style="
+    font-family:Orbitron,sans-serif;
+    font-size:22px;
+    color:white;
+    margin-top:12px;
+">PERFORMANCE. PRECISION.</h2>
+<p style="color:#999eaa;font-size:13px;">
+    Intelligent bike valuation powered by machine learning.
+</p>
+""", unsafe_allow_html=True)
+
+        st.image(
+            HERO_IMAGE,
+            use_container_width=True
+        )
+
+        st.markdown("""
+<div class="glass-card" style="margin-top:15px;">
+    <div class="eyebrow">HOW THE SYSTEM WORKS</div>
+    <h3>01. Input Collection</h3>
+    <p>Your motorcycle specifications are collected.</p>
+    <h3>02. Data Preparation</h3>
+    <p>Features are encoded and scaled for the trained model.</p>
+    <h3>03. AI Prediction</h3>
+    <p>The selected KNN model estimates the bike's price.</p>
 </div>
 """, unsafe_allow_html=True)
 
         st.markdown("""
-<br>
-<div class="glass-card">
-    <div class="eyebrow">PREDICTION PROCESS</div>
-    <h3>01. Input Details</h3>
-    <p>02. Data Processing</p>
-    <p>03. Machine Learning</p>
-    <p>04. Estimated Price</p>
+<div style="
+    border:1px solid #39313b;
+    border-radius:15px;
+    padding:20px;
+    margin-top:15px;
+    background:#11131a;
+">
+    <div class="eyebrow">MODEL INFORMATION</div>
+    <h3 style="color:white;">KNN REGRESSION</h3>
+    <p style="color:#999eaa;font-size:13px;">
+        Selected machine learning model for bike price estimation.
+    </p>
 </div>
 """, unsafe_allow_html=True)
 
-    # =============== PREDICTION ===============
+    # PREDICTION PROCESS
 
     if submitted:
 
@@ -630,7 +707,7 @@ elif st.session_state.page == "valuation":
 
             st.session_state.prediction = prediction
 
-    # =============== RESULT ===============
+    # RESULT PANEL
 
     if st.session_state.prediction is not None:
 
@@ -638,26 +715,29 @@ elif st.session_state.page == "valuation":
 
         st.markdown(f"""
 <div class="result-card">
-    <div class="eyebrow">/// YOUR BIKE VALUATION</div>
-    <p>ESTIMATED BIKE MARKET VALUE</p>
+    <div class="eyebrow">/// MOTOVALUE AI / VALUATION COMPLETE</div>
+    <h2 style="
+        color:white;
+        font-family:Orbitron,sans-serif;
+        font-size:24px;
+    ">YOUR ESTIMATED MARKET VALUE</h2>
     <div class="amount">
         <span>PKR</span> {round(prediction):,}
     </div>
-    <p>
-        AI-powered estimate based on your bike specifications.
-    </p>
-    <div class="eyebrow">MOTOVALUE AI / SMART VALUATION</div>
+    <p>Estimated price based on the trained machine learning model.</p>
+    <div class="eyebrow">DATA. INTELLIGENCE. PERFORMANCE.</div>
 </div>
 """, unsafe_allow_html=True)
 
         st.caption(
-            "This is an estimated value based on the trained dataset, "
+            "This is an estimated value based on the dataset, "
             "not a guaranteed market selling price."
         )
 
-        if st.button("CLEAR RESULT"):
+        if st.button("↻ NEW VALUATION", use_container_width=True):
             st.session_state.prediction = None
             st.rerun()
+
 
 # =============== FOOTER ===============
 
